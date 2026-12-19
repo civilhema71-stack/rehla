@@ -1,4 +1,4 @@
-const C='rihla-web-1.5',F=['./','index.html','science.html','social.html','math.html','english.html','biology.html','physics.html','chemistry.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const C='rihla-web-1.5b',F=['./','index.html','science.html','social.html','math.html','english.html','biology.html','physics.html','chemistry.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
