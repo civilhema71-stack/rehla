@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>رحلة الفيزياء</title>
+<title>رحلة العلوم</title>
 <meta name='theme-color' content='#1f7a8c'>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
 <style>:root{--bg:#eef6f8;--card:#fff;--ink:#17323c;--mut:#5b727c;--acc:#1f7a8c;--acc2:#ff7a45;--ok:#1b8a4b;--bad:#d64545;--line:#cfe0e6;--hero1:#1f7a8c;--hero2:#6c5ce7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -98,7 +98,7 @@ details.oldt2>summary{color:var(--mut)}
 </head>
 <body>
 <main>
-  <div class="top"><h1>⚡ رحلة الفيزياء</h1><span class="pill">⭐ <span id="pts">0</span></span><button class="pill" id="snd" aria-label="الصوت">🔊</button></div>
+  <div class="top"><h1>🔬 رحلة العلوم</h1><span class="pill">⭐ <span id="pts">0</span></span><button class="pill" id="snd" aria-label="الصوت">🔊</button></div>
   <section id="home"></section>
   <section id="quiz" hidden>
     <div class="top"><span class="pill" id="lvname"></span><span class="pill" id="streak"></span></div>
@@ -198,7 +198,7 @@ function download(blob,name,label,pgs){label=label||name;if(window.AndroidPDF&&w
 async function save(title,sub,blocks,app,fname){busy(true);try{await new Promise(r=>setTimeout(r,60));const pages=await render(title,sub,blocks,app);const blob=assemble(pages,title);download(blob,asciiName(app,title,fname),(fname||title).replace(/[\\\/:*?"<>|]/g,'-')+'.pdf',pages)}catch(e){console.error(e);alert('تعذّر تجهيز الملف: '+e.message)}finally{busy(false)}}
 return{save,render,assemble,clean}})();
 
-(function(){
+(function(){return;
 var APP_VER='1.2',REPO='civilhema71-stack/rehla',API='https://api.github.com/repos/'+REPO+'/releases/latest',PAGE='https://github.com/'+REPO+'/releases/latest';
 function num(t){return String(t||'').replace(/^[^\d]*/,'').split('.').map(function(x){return parseInt(x,10)||0})}
 function newer(a,b){a=num(a);b=num(b);for(var i=0;i<Math.max(a.length,b.length);i++){var x=a[i]||0,y=b[i]||0;if(x!==y)return x>y}return false}
@@ -6380,7 +6380,7 @@ function add(g){var idx={};Object.keys(RHMM.D).forEach(function(k){var d=RHMM.D[
 window.home=function(){var r=H0.apply(this,arguments);try{if(S.g)add(S.g)}catch(e){}return r};
 try{if(S.g&&document.getElementById('home'))add(S.g)}catch(e){}})();
 
-{const K=[3];const G=GRS.filter((g,i)=>K.includes(i));GRS.length=0;G.forEach(x=>GRS.push(x));}
+{const K=[0, 1, 5, 6];const G=GRS.filter((g,i)=>K.includes(i));GRS.length=0;G.forEach(x=>GRS.push(x));}
 home();
 
 </script>

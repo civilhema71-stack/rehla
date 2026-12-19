@@ -160,7 +160,7 @@ function download(blob,name,label,pgs){label=label||name;if(window.AndroidPDF&&w
 async function save(title,sub,blocks,app,fname){busy(true);try{await new Promise(r=>setTimeout(r,60));const pages=await render(title,sub,blocks,app);const blob=assemble(pages,title);download(blob,asciiName(app,title,fname),(fname||title).replace(/[\\\/:*?"<>|]/g,'-')+'.pdf',pages)}catch(e){console.error(e);alert('تعذّر تجهيز الملف: '+e.message)}finally{busy(false)}}
 return{save,render,assemble,clean}})();
 
-(function(){
+(function(){return;
 var APP_VER='1.2',REPO='civilhema71-stack/rehla',API='https://api.github.com/repos/'+REPO+'/releases/latest',PAGE='https://github.com/'+REPO+'/releases/latest';
 function num(t){return String(t||'').replace(/^[^\d]*/,'').split('.').map(function(x){return parseInt(x,10)||0})}
 function newer(a,b){a=num(a);b=num(b);for(var i=0;i<Math.max(a.length,b.length);i++){var x=a[i]||0,y=b[i]||0;if(x!==y)return x>y}return false}
